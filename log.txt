@@ -673,3 +673,1646 @@ branch=main
 repo_root=/home/dsk/Projects/Orchestrate
 worktree=main
 parent_agent=none
+
+## [2026-10-28T15:16:53Z] Productize ErasureProof API and deploy to Render
+
+User Prompt (verbatim, secrets redacted):
+now our prodcut do that not with that also make api use of the ensurproof tool make it as real product that can usble to other devloper and company also the make it best and depoly it to render also the imorotant thing make it best
+
+Agent Response Summary:
+Will turn ErasureProof into a developer/company-ready API product: review the current API and console, add missing self-service/API-product capabilities, production docs and examples, then deploy a live Render instance on the free tier and verify it end to end.
+
+Actions:
+* Inspecting ErasureProof API, auth, docs, Docker, and current deployment state
+* Preparing productization and Render plan
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-28T15:44:45Z] Recap ErasureProof productization progress
+
+User Prompt (verbatim, secrets redacted):
+What did we do so far?
+
+Agent Response Summary:
+Summarized the completed Orchestrate Render demo, Gemini enablement, and the in-progress ErasureProof API productization. The recap covered the new hashed API-key model, sandbox onboarding, frontend additions, test status, and the remaining Render deployment work. No credentials were included.
+
+Actions:
+* Reviewed repository state, deployment state, tests, and modified files
+* Produced a structured recap of completed, active, blocked, and next work
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-28T15:45:00Z] Finish ErasureProof productization and deploy live
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Finished the ErasureProof developer product: added the sandbox onboarding dialog, tenant API-key console, API reference, Python SDK, Render blueprint, and deployment guide. Fixed connector evidence attribution so tenant-scoped evidence and overview counts include discovery snapshots, normalized PostgreSQL URLs to Psycopg, hardened the Docker PORT handling, and verified tests, lint, typecheck, and production build. Deployed the service to Render with managed PostgreSQL and verified sandbox creation, audit runs, attestations, evidence integrity, ledger integrity, API-key lifecycle, SDK calls, console routes, and health/readiness live.
+
+Actions:
+* Added landing sandbox flow and console API-keys page
+* Added docs/API.md, docs/DEPLOY_RENDER.md, sdk/python, and render.yaml
+* Fixed request attribution for connector evidence and added regression coverage
+* Ran pytest, ruff, TypeScript typecheck, and Vite production build
+* Pushed commits 99669ff, 8d32325, and 2b18bc6 to GitHub
+* Created Render service srv-dbh1bkvf3r2c73as87g0 and deployed the latest commit live
+* Verified https://erasureproof.onrender.com health, readiness, sandbox, run, attestation, evidence, ledger, keys, SDK, and console routes
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-28T15:51:30Z] Follow-up: correct console redirect base path
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Caught a production-only routing issue during final verification: the sandbox handoff used a full-page redirect to /app, but the console is served under /console. Changed it to use import.meta.env.BASE_URL, rebuilt the console, pushed commit 6602369, and verified the live deployment. Post-deploy checks passed for health, readiness, console routes, sandbox creation, audit, attestation, and request-attributed evidence.
+
+Actions:
+* Fixed landing sandbox fallback and dialog redirects to honor the Vite base path
+* Ran TypeScript build and ruff, pushed commit 6602369
+* Verified https://erasureproof.onrender.com/console, /console/app, /docs, health, readiness, sandbox, audit, and evidence after deploy
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T03:34:13Z] Polish README, sponsor links, and stable release
+
+User Prompt (verbatim, secrets redacted):
+here you bnot update also make attarctive readme and also add sponer to me url "dsk-dev-ai
+erasureproof
+Repository navigation
+Code
+Issues
+Pull requests
+Agents
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+Settings
+dsk-dev-ai
+erasureproof
+Public
+Go to file
+t
+T
+dsk-dev-ai
+dsk-dev-ai
+Keep sandbox console redirects within the console base path
+6602369
+ · 
+8 minutes ago
+Name		
+.github/workflows
+Add operations console and interactive demo workspace
+2 days ago
+deploy/kubernetes
+Release v1.0.0: production auth, approvals, backups, hardened API, co…
+yesterday
+docs
+Polish hosted demo onboarding and document the live deployment
+29 minutes ago
+policies
+Build ErasureProof proof-of-erasure platform
+2 days ago
+scripts
+Add root npm dev workflow for API and console
+yesterday
+sdk/python
+Add self-service sandbox onboarding, API key management, and Render d…
+38 minutes ago
+src/erasureproof
+Attribute connector evidence to the audited request
+34 minutes ago
+tests
+Attribute connector evidence to the audited request
+34 minutes ago
+web
+Keep sandbox console redirects within the console base path
+8 minutes ago
+.dockerignore
+Add operations console and interactive demo workspace
+2 days ago
+.env.example
+Add self-service sandbox onboarding, API key management, and Render d…
+38 minutes ago
+.gitignore
+Add operations console and interactive demo workspace
+2 days ago
+CHANGELOG.md
+Polish hosted demo onboarding and document the live deployment
+29 minutes ago
+CONTRIBUTING.md
+Add operations console and interactive demo workspace
+2 days ago
+Dockerfile
+Add self-service sandbox onboarding, API key management, and Render d…
+38 minutes ago
+LICENSE
+Initial commit
+2 days ago
+Makefile
+Add self-service sandbox onboarding, API key management, and Render d…
+38 minutes ago
+README.md
+Polish hosted demo onboarding and document the live deployment
+29 minutes ago
+SECURITY.md
+Release v1.0.0: production auth, approvals, backups, hardened API, co…
+yesterday
+docker-compose.production.yml
+Release v1.0.0: production auth, approvals, backups, hardened API, co…
+yesterday
+docker-compose.yml
+Release v1.0.0: production auth, approvals, backups, hardened API, co…
+yesterday
+package.json
+Add root npm dev workflow for API and console
+yesterday
+pyproject.toml
+Release v1.0.0: production auth, approvals, backups, hardened API, co…
+yesterday
+render.yaml
+Add self-service sandbox onboarding, API key management, and Render d…
+38 minutes ago
+Repository files navigation
+README
+Contributing
+Apache-2.0 license
+Security
+ErasureProof
+Proof-of-erasure for every copy of personal data.
+
+Live console · API documentation · Python SDK
+
+ErasureProof is a deletion-audit and remediation engine. It reconstructs a person's identity from current and historical identifiers, finds their records across databases, replicas, search indexes, analytics, support systems, logs, exports, archives and backups, applies your erasure policy, remediates in a safe dependency order, verifies the result, and issues a signed, tamper-evident attestation.
+
+Deletion workflows usually report success because the primary database deleted a row. ErasureProof treats those statuses as claims. It proves the state of every copy at a point in time — including active sync jobs and restorable backups that can recreate data after deletion.
+
+The 1.0 line turns the engine into a production control plane:
+
+Authentication and tenant isolation with static API keys or OIDC, viewer / operator / administrator roles, and server-side tenant scoping on every read and write.
+Approval-gated remediation where a second administrator authorizes a single-use, time-limited destructive run and every decision is audited.
+A tamper-evident operational audit trail with tenant-scoped CSV export, plus signed backups of evidence, the ledger, attestations, and metadata.
+A hardened edge with request IDs, per-IP rate limiting, Prometheus metrics, security headers, configurable CORS, production configuration validation, readiness probes, and Kubernetes manifests.
+A full console for overview metrics, request audits, identity graphs, remediation plans, evidence inspection, ledger verification, policy review, and demo discovery.
+Evidence intelligence for PDFs, images, OCR, Office files, archives, SQLite snapshots, metadata and free text, with subject matching over current and historical identifiers.
+Authorized exposure discovery for public URLs, web archives, search APIs, breach metadata and public profiles — passive checks only, disabled by default.
+A step dependency graph that makes remediation ordering inspectable and renderable as Mermaid, Graphviz DOT or JSON, or interactively in the console.
+Why this exists
+Ghost data is normal. Replicas, search indexes, analytics pipelines, exports, support attachments and backups retain identifiers long after the source row is gone.
+Workflow status is not evidence. A COMPLETE badge does not prove that a person's data is absent or that retained records were properly redacted.
+Regulators want proof. A deletion request needs a defensible record of what was found, what was changed, what was deliberately retained, and how the final state was verified.
+How it works
+Request ──► Intent classifier ──► Identity graph (current + historical IDs)
+                                        │
+                                        ▼
+                          Connector fan-out (read-only discovery)
+                                        │
+                                        ▼
+                    Policy engine ──► Findings + ordered remediation plan
+                                        │
+                                        ▼
+                 Flow/restore controls ──► Record remediation
+                                        │
+                                        ▼
+                     Re-discovery ──► Verification ──► Signed attestation
+                                                        + hash-chained ledger
+Intent. Only an explicit, non-negated deletion request authorizes action. Access, correction, export, marketing opt-out and restriction requests are reported as NOT_APPLICABLE.
+Identity. Current and historical emails, phones and email hashes are reunited into one subject graph, so old identifiers still found in logs and analytics are in scope.
+Discovery. Connectors enumerate matching records, active data flows and restore points. The filesystem connector extracts PDF text, image OCR, Office/archive members, SQLite snapshots, EXIF and printable strings, so a match does not depend on a filename. Each snapshot is written to a content-addressed evidence store.
+Policy. A YAML policy maps each category to DELETE, REDACT, ANONYMIZE, RETAIN or TOMBSTONE. Legal holds and retention obligations override erasure.
+Planning. Findings cite evidence. Remediation disables flows and blocks restores first, then removes downstream copies before their source records. A dependency graph validates the order and exposes a critical path.
+Verification. The engine re-discovers state after remediation and checks every expected outcome; it does not trust action success flags.
+Attestation. The outcome, plan and verification results are canonicalised, signed with HMAC-SHA256 and committed to a SHA-256 hash-chained ledger.
+Quickstart
+Requirements: Python 3.10+ (3.11/3.12 recommended) and uv or pip.
+
+# with uv (recommended)
+uv venv .venv
+uv pip install --python .venv/bin/python -e ".[dev]"
+
+# or with a standard virtualenv
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -e ".[dev]"
+Run the end-to-end demo
+.venv/bin/erasureproof demo
+The demo seeds a fictional commerce platform (SQLite + local object bucket + control plane), runs a GDPR erasure for alice@example.com, remediates every copy, verifies the result and writes a signed attestation under .erasureproof/attestations/. Expected output ends with status: COMPLETE and all verification checks passing.
+
+Useful follow-ups:
+
+.venv/bin/erasureproof demo --json
+.venv/bin/erasureproof demo --graph   # Mermaid step DAG
+.venv/bin/erasureproof ledger verify
+.venv/bin/erasureproof attestation verify .erasureproof/attestations/<request_id>.attestation.json
+
+# Scan an export directory for current or historical identifiers.
+.venv/bin/erasureproof scan ./exports --email alice@example.com --name "Alice Example"
+
+# Render a stored plan/result as a graph.
+.venv/bin/erasureproof graph result.json --format dot
+Run the API
+.venv/bin/erasureproof serve --reload
+# OpenAPI docs: http://localhost:8000/docs
+Local development defaults to ERASUREPROOF_AUTH_MODE=disabled. Production startup fails unless authentication is enabled and the attestation key is changed. For a static-key deployment:
+
+export ERASUREPROOF_ENVIRONMENT=production
+export ERASUREPROOF_AUTH_MODE=api_key
+export ERASUREPROOF_ATTESTATION_KEY="$(openssl rand -hex 32)"
+export ERASUREPROOF_API_KEYS='[{"key":"replace-me","role":"admin","tenant_id":"*","subject":"admin"}]'
+export ERASUREPROOF_REQUIRE_REMEDIATION_APPROVAL=true
+export ERASUREPROOF_CORS_ORIGINS=https://erasureproof.example.com
+Send the key as Authorization: Bearer <key> or X-API-Key: <key>. OIDC mode validates RS256/384/512 tokens against the configured issuer, audience, and JWKS URL; install the oidc extra.
+
+Run the web console
+The console is a Vite + React application in web/. It ships a landing page, an operations dashboard, request audits, a remediation dependency graph, identity and connector views, evidence/ledger inspection, passive exposure scanning, policy configuration, and built-in product documentation.
+
+Install the console dependencies once, then run both processes from the repository root:
+
+npm install --prefix web
+npm run dev
+# Console: http://localhost:5173
+# API:     http://localhost:8000
+npm run dev starts the FastAPI API (with reload) and the Vite console together. Use npm run dev:api or npm run dev:web to start only one side. The root scripts require an existing .venv created during installation.
+
+For a production build served by FastAPI:
+
+npm run build
+.venv/bin/erasureproof serve
+# Console: http://localhost:8000/console
+The Vite build requires Node 20 or newer and uses /console/ as its production base. FastAPI serves hashed assets with immutable caching and falls back to index.html for client routes. Seed the non-destructive demo workspace from the landing page or with:
+
+curl -X POST http://localhost:8000/v1/demo/seed
+When authentication is enabled, open the key button in the console top bar (or Settings → API access) and paste a bearer token. Evidence downloads use the same authenticated request, so private artifacts never require a public URL.
+
+Hosted demo and developer API
+The hosted demo runs at https://erasureproof.onrender.com: the console is at /console, OpenAPI at /docs, and the API under /v1. Create a free isolated sandbox with a one-time API key:
+
+curl -s -X POST "$BASE_URL/v1/onboarding/sandbox" \
+  -H 'content-type: application/json' \
+  -d '{"workspace_name":"Acme privacy"}'
+Use the returned key with the Python SDK:
+
+from erasureproof_sdk import create_sandbox
+
+client, sandbox = create_sandbox("https://erasureproof.onrender.com")
+run = client.run_request(sandbox["sample_request_id"], remediate=False)
+print(run["status"], run["attestation"]["signature"])
+See docs/API.md for endpoint, role, approval, and error reference, and docs/DEPLOY_RENDER.md for the Render deployment profile.
+
+Docker
+docker compose up --build
+# Console: http://localhost:8000/console
+# API:     http://localhost:8000
+# Docs:    http://localhost:8000/docs
+That compose file is a local demo with authentication disabled. For a hardened single-host deployment with an external PostgreSQL database, API-key auth, required approvals, metrics token, and HSTS:
+
+export ERASUREPROOF_DATABASE_URL='postgresql+psycopg://...'
+export ERASUREPROOF_ATTESTATION_KEY="$(openssl rand -hex 32)"
+export ERASUREPROOF_API_KEYS='[{"key":"...","role":"admin","tenant_id":"*","subject":"admin"}]'
+export ERASUREPROOF_METRICS_TOKEN="$(openssl rand -hex 32)"
+export ERASUREPROOF_CORS_ORIGINS='https://erasureproof.example.com'
+docker compose -f docker-compose.production.yml up -d --build
+The image uses a multi-stage build: Node builds the console, then the Python runtime bundles the static assets with OCR and document tooling.
+
+Create a tenant, register connectors, submit a request and run it:
+
+curl -s localhost:8000/v1/tenants \
+  -H 'content-type: application/json' \
+  -d '{"name":"Acme","jurisdiction":"gdpr"}'
+
+curl -s localhost:8000/v1/requests \
+  -H 'content-type: application/json' \
+  -d '{"tenant_id":"<tenant>","email":"alice@example.com","request_text":"Please delete my account.","audit_at":"2026-10-26T00:00:00Z"}'
+
+curl -s -X POST 'localhost:8000/v1/requests/<request>/run?remediate=true'
+curl -s localhost:8000/v1/requests/<request>/attestation
+Connector SDK
+Connectors are the only components that touch customer systems. Implement the methods you need:
+
+from erasureproof.connectors.base import BaseConnector
+
+class MyWarehouseConnector(BaseConnector):
+    type = "warehouse"
+
+    def discover(self, subject, as_of):
+        # return list[ResourceRef] for matching records
+        ...
+
+    def remediate(self, ref, action, fields=()):
+        # delete/redact/anonymize the record
+        ...
+
+    def discover_flows(self, subject, as_of):
+        # return list[FlowRef] for active sync/import jobs
+        ...
+
+    def discover_backups(self, subject, as_of):
+        # return list[BackupRef] for restorable snapshots
+        ...
+Built-in connectors:
+
+Type	Purpose
+sql	SQLite, Postgres, MySQL and any SQLAlchemy URL
+postgres	Postgres-aware SQL connector
+local	Local object-store directory (exports, attachments, logs)
+filesystem / workspace	Directory tree with PDF/OCR/archive/SQLite extraction and redaction
+s3	S3-compatible bucket (pip install -e ".[s3]")
+control	JSON control plane for sync jobs and backup restore points
+Connector configs are stored per tenant in the API and are validated before use. SQL table and column names are allow-listed; values are always bound parameters.
+
+Policy
+Policies live in policies/*.yaml:
+
+name: GDPR Erasure Policy
+jurisdiction: gdpr
+defaults:
+  PRIMARY_ACCOUNT:
+    action: TOMBSTONE
+    redact_fields: [name, email, phone, email_hash]
+    retain_fields: [user_id]
+rules:
+  - name: legal-hold-retained
+    priority: 100
+    when: {payload.legal_hold: true}
+    action: RETAIN
+Actions:
+
+Action	Effect
+DELETE	Remove the whole record
+REDACT	Keep the record, remove required direct identifiers
+ANONYMIZE	Keep the record, irreversibly unlink it from the subject
+RETAIN	Keep the record (legal hold, audit, statutory retention)
+TOMBSTONE	Keep the stable subject reference, remove direct identifiers
+Evidence intelligence
+The intelligence package is intentionally local and deterministic:
+
+Input	What is extracted
+Text, JSON, CSV, HTML, XML, logs	Full text plus bounded context snippets
+PDF	Embedded text; page OCR fallback via pdftoppm + tesseract
+Images	OCR text and EXIF metadata (GPS fields are not copied into findings)
+DOCX/XLSX/PPTX	Office XML text, comments and document metadata
+ZIP/TAR/GZ	Bounded member extraction, recursion depth and size caps
+SQLite	Table names, schema and text columns, bounded row sampling
+Unknown binaries	Printable strings fallback, marked low confidence
+Matches are mapped to normalized emails, phones, email hashes, handles, URLs, IPs and other identifiers. Output is masked by default; raw evidence stays in the content-addressed store and is referenced by evidence_id. Scanned trees are read-only and symlinks are never followed.
+
+scan writes evidence under .erasureproof/evidence/, enforces a file limit, and never writes into the scanned directory. OCR requires tesseract and pdftoppm on PATH; PDF text extraction works without them.
+
+Authorized exposure discovery
+Exposure checks are off by default and require explicit per-scan approval. They are passive: ErasureProof reads public sources, never bypasses authentication, never exploits a target and never downloads breach dumps.
+
+export ERASUREPROOF_EXPOSURE_ENABLED=true
+.venv/bin/erasureproof exposure \
+  --email alice@example.com \
+  --url https://example.com/team \
+  --authorized
+Collectors:
+
+Collector	What it checks
+direct	Operator-supplied public URLs
+wayback	Internet Archive CDX snapshots for supplied URLs
+search	Serper or Brave search APIs for quoted identifiers
+hibp	Have I Been Pwned breach metadata (no passwords)
+github	GitHub code search using a token
+gravatar	Public Gravatar profile for an email hash
+username	Public GitHub/Keybase account existence
+Guardrails: scheme and credential rejection, private/link-local/loopback DNS blocking, redirect re-validation, robots.txt enforcement for page fetches, per-host rate limits, response-size and timeout caps, and collector isolation. Search and breach collectors require their own API keys and provider terms. Results are masked in the report and the raw response is stored as evidence.
+
+The --authorized flag is an operator assertion, not user authentication. Put the API behind your own authentication and authorization layer before enabling exposure scanning, and only check identifiers you are entitled to investigate.
+
+Step graph
+The planner emits a safe order; the graph proves and visualises it. Findings are roots, flow/restore controls precede record changes, downstream copies precede primary accounts, and each verification depends on the action that produced its state.
+
+curl -s localhost:8000/v1/requests/<request>/graph
+curl -s 'localhost:8000/v1/requests/<request>/graph?format=mermaid'
+curl -s 'localhost:8000/v1/requests/<request>/graph?format=dot'
+The API run response, attestation payload and demo --graph include the same DAG. Nodes carry phase, operation, state, system/resource and dependencies.
+
+Approvals, audit and backup
+When ERASUREPROOF_REQUIRE_REMEDIATION_APPROVAL=true, a request creator cannot run destructive remediation until a different administrator approves it. Approvals are single-use, expire after ERASUREPROOF_APPROVAL_TTL_HOURS, and are consumed atomically before the run. Audit-only runs (?remediate=false) do not require approval.
+
+Administrative events (request creation, runs, approvals, tenant and connector changes, exposure scans) are written to audit_events and exposed as tenant-scoped JSON and CSV:
+
+curl -H "Authorization: Bearer $TOKEN" \
+  'localhost:8000/v1/audit-events?limit=100'
+curl -H "Authorization: Bearer $TOKEN" \
+  -o audit.csv 'localhost:8000/v1/audit-events/export'
+Create and verify a signed backup archive:
+
+.venv/bin/erasureproof backup create --output /secure/backups/erasureproof.zip
+.venv/bin/erasureproof backup verify /secure/backups/erasureproof.zip
+The archive contains evidence objects, the ledger, attestations, and a SQLite snapshot when the metadata store is SQLite. It is signed with the attestation key; a wrong key or modified member fails verification. Back up PostgreSQL separately with your provider's tooling. Restoring refuses to overwrite live data unless --force is supplied and the destination is outside the live data directories.
+
+Evidence, ledger and attestations
+Evidence store (evidence/store.py) writes immutable snapshots under their SHA-256. Identical content is stored once.
+Ledger (evidence/ledger.py) is append-only JSONL where each entry commits to the previous hash. erasureproof ledger verify detects edits, deletions and reordering.
+Attestation (core/attestation.py) is a canonical JSON document containing the status, ordered plan, verification results and ledger head, signed with HMAC-SHA256. Replace ERASUREPROOF_ATTESTATION_KEY with a KMS/Vault-backed signer in production.
+Configuration
+Copy .env.example to .env and adjust:
+
+ERASUREPROOF_DATABASE_URL=sqlite:///./.erasureproof/erasureproof.db
+ERASUREPROOF_DATA_DIR=./.erasureproof
+ERASUREPROOF_WEB_DIR=./web/dist
+ERASUREPROOF_DEMO_ENABLED=true
+ERASUREPROOF_SELF_SERVE_ENABLED=false
+ERASUREPROOF_SANDBOX_TTL_HOURS=168
+ERASUREPROOF_ATTESTATION_KEY=change-me
+ERASUREPROOF_POLICY_DIR=./policies
+ERASUREPROOF_DEFAULT_JURISDICTION=gdpr
+
+# Production access control. Production refuses auth_mode=disabled.
+ERASUREPROOF_AUTH_MODE=disabled
+# ERASUREPROOF_API_KEYS=[{"key":"...","role":"admin","tenant_id":"*","subject":"admin"}]
+# ERASUREPROOF_OIDC_ISSUER=https://idp.example.com
+# ERASUREPROOF_OIDC_AUDIENCE=erasureproof
+# ERASUREPROOF_OIDC_JWKS_URL=https://idp.example.com/.well-known/jwks.json
+ERASUREPROOF_REQUIRE_REMEDIATION_APPROVAL=false
+ERASUREPROOF_APPROVAL_TTL_HOURS=24
+
+# Edge and observability. Put TLS and rate limits at the gateway too.
+ERASUREPROOF_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+ERASUREPROOF_RATE_LIMIT_PER_MINUTE=0
+ERASUREPROOF_HSTS_SECONDS=0
+# ERASUREPROOF_METRICS_TOKEN=
+
+# Passive exposure discovery is opt-in. Keep the API key values in a secret store.
+ERASUREPROOF_EXPOSURE_ENABLED=false
+# ERASUREPROOF_SERPER_API_KEY=
+# ERASUREPROOF_BRAVE_API_KEY=
+# ERASUREPROOF_GITHUB_TOKEN=
+# ERASUREPROOF_HIBP_API_KEY=
+SQLite is the default so the demo needs no external services. Set a postgresql+psycopg:// URL and install the postgres extra for production.
+
+Development
+make check   # ruff + pytest + console typecheck/build
+The test suite covers intent classification, identity resolution, policy decisions, DAG ordering, evidence extraction (text/JSON/PDF/ZIP), workspace scanning, filesystem redaction, exposure authorization/scoring with fake HTTP, SQL/object-store remediation, ledger tamper detection, attestation signature verification, the API and the full demo. OCR tests are skipped when host OCR tools are unavailable.
+
+Web console
+The console reads the same REST API as the CLI. It contains:
+
+View	Purpose
+Landing	Product overview and one-click demo bootstrap.
+Overview	Status mix, audit trend, verification rate, risk, recent audits, and live ledger.
+Requests	Search, filters, intent state, and audit cutoff.
+Request detail	Findings, remediation plan, dependency graph, evidence, verification, and signed attestation.
+Subjects	Current and historical identifiers resolved into stable subjects.
+Connectors	Source inventory and connection configuration.
+Exposure	Authorized passive scan of public sources with safety guardrails.
+Evidence & ledger	Artifact integrity checks, hash-chain verification, and the policy matrix.
+Settings	Theme, workspace, bearer token, audit export, runtime, and environment configuration.
+API keys	Create, rotate, revoke, and audit tenant-scoped keys.
+Docs	Product, architecture, API, deployment, and security documentation.
+Animation is implemented with Framer Motion, charts with Recharts, and server state with TanStack Query. The UI respects prefers-reduced-motion and includes a keyboard command palette (Cmd/Ctrl+K).
+
+Changelog
+See CHANGELOG.md for release history.
+
+Design decisions
+Evidence before action. Discovery snapshots are written before remediation, so the finding is reproducible even after the record is gone.
+Planner is deterministic. Phase order is fixed; resources are ordered by dependency rank, then system ID and resource ID.
+Connectors are narrow. They expose discovery, remediation and flow/restore control — no policy or identity logic — which keeps customer credentials and data-access code isolated.
+In-process by default. Temporal is optional; the orchestrator is a plain function so it can be scheduled by any durable workflow engine.
+No silent trust. Verification re-reads state instead of trusting delete return codes, and attestations commit to the verification results.
+Roadmap
+Durable Temporal workflows backed by the approval ledger
+Residency-aware multi-region connectors and retention calendars
+Per-connector OAuth/KMS credential management
+Continuous resurrection monitoring (alert when deleted data reappears)
+Scheduled exposure rescans with diffing and archive/cache takedown tracking
+Attestation transparency log and third-party verifier CLI
+Policy simulation and dry-run impact reports
+Kubernetes
+Production manifests live in deploy/kubernetes. They run two or more replicas against managed PostgreSQL and a shared ReadWriteMany volume, enable API-key authentication, require remediation approval, add probes, HPA, ingress TLS, and a default-deny network policy. See the deployment README before applying.
+
+Security
+Never commit credentials. Connector secrets should come from a secret manager or environment variables. In production, startup validation rejects disabled authentication and the default attestation key. Use one API key per operator, scope keys to a tenant, keep a wildcard admin key offline, and scrape /metrics with a dedicated token. See SECURITY.md for reporting guidance and deploy/kubernetes for hardening notes.
+
+License
+Apache-2.0. See LICENSE.
+
+About
+
+Proof-of-erasure platform: find every copy of a person's data, prove deletion is complete, and issue signed attestations.
+
+Resources
+Readme
+Apache-2.0 license
+Contributing
+Contributing
+Security policy
+Security policy
+Activity
+Stars
+1 star
+Watchers
+0 watching
+Forks
+0 forks
+Releases
+No releases published
+Create a new release
+Packages
+No packages published
+Publish your first package
+Contributors
+1
+ (1)
+@dsk-dev-ai
+dsk-dev-aiDarshan Kachare
+Languages
+Python
+61.2%
+TypeScript
+37.2%
+CSS
+0.8%
+JavaScript
+0.3%
+Dockerfile
+0.2%
+HTML
+0.2%
+Makefile
+0.1% " and test all things then see relese as stabel 1st relese or not
+
+
+Agent Response Summary:
+Redesigned the repository README with a release banner, CI/live/sponsor badges, live sandbox quickstart, hosted screenshots, feature matrix, release evidence, and a GitHub Sponsors section. Updated repo metadata, homepage, topics, FUNDING.yml, version 1.1.0, changelog, Node 24 toolchain, Docker layer caching, and fixed the hosted overview percentage bug found during smoke testing.
+
+Actions:
+* Edited README.md, CHANGELOG.md, Dockerfile, package metadata, dashboard.tsx, CI workflow, docs/RELEASE.md, docs/assets
+* Added .github/FUNDING.yml and GitHub Sponsors links
+* Updated repository description, homepage, and topics with gh repo edit
+* Ran make check, Docker builds, container smoke tests, production auth tests, and hosted smoke tests
+* Pushed commits 0c9f870, 6aad5f8, 5be81a8, 3866e38 and created release v1.1.0
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-29T03:34:13Z] Continue after release-readiness request
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Continued the release pass by verifying versioned builds, fixing the percentage regression, refreshing CI actions, testing the production Docker image, and validating the hosted sandbox, attestation, evidence, ledger, and API-key flows.
+
+Actions:
+* Inspected CI and Docker failures
+* Fixed overview metrics and Docker layer order
+* Ran full local, Docker, production, and hosted verification
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-29T03:34:13Z] Continue Docker verification
+
+User Prompt (verbatim, secrets redacted):
+contine
+
+Agent Response Summary:
+Resumed the interrupted Docker verification, reordered Docker layers so dependency installation is cached separately from console assets, rebuilt the Node 24 image, and confirmed the container health, audit, attestation, and ledger behavior.
+
+Actions:
+* Rebuilt the production image with Node 24
+* Ran container health, demo, attestation, and ledger checks
+* Cleaned up test containers
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-29T03:34:13Z] Continue final hosted screenshots and release
+
+User Prompt (verbatim, secrets redacted):
+continue
+
+Agent Response Summary:
+Completed the final hosted verification and release. Captured the corrected v1.1 overview and landing screenshots, documented the release gate, created and pushed the v1.1.0 tag, published the GitHub release, and confirmed the live console, docs, release page, and sponsor page.
+
+Actions:
+* Captured hosted screenshots and verified overview percentages
+* Added docs/RELEASE.md and final README screenshots
+* Ran final hosted smoke test across auth, sandbox, audit, evidence, ledger, and API keys
+* Created and pushed tag v1.1.0 and published the GitHub release
+* Removed temporary sandbox credentials and release scratch files
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T03:35:34Z] Verify tagged release CI and close out
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Confirmed the v1.1.0 annotated tag points to 3866e38 and its tag-triggered CI run passed. Rechecked the published release, repository metadata, clean worktree, removed temporary artifacts, and verified the live deployment still reports version 1.1.0 against PostgreSQL.
+
+Actions:
+* Checked GitHub Actions for the v1.1.0 tag
+* Verified release metadata and tag target
+* Confirmed clean worktree and live health response
+* Confirmed temporary sandbox and release scratch files were removed
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:07:56Z] Refresh README screenshots and explain Render caveats
+
+User Prompt (verbatim, secrets redacted):
+update the readme on the and fix its demo images there 2nd image not proper also other fix remian that also do then tell me more about the Caveat: Render’s free filesystem is ephemeral and the free PostgreSQL instance expires 2026-11-27.
+
+Agent Response Summary:
+Re-captured both README demo images from a freshly seeded hosted tenant: a 1600x1000 landing hero and a 1600x1791 full-page overview showing findings, status mix, recent audits, policies, and ledger state. Linked the images to full-size versions, added a release-notes link, refreshed release evidence, and documented exactly what Render's ephemeral filesystem and expiring free PostgreSQL instance affect, including a migration checklist.
+
+Actions:
+* Created a temporary hosted sandbox and seeded complete, incomplete, not-applicable, and pending requests
+* Captured replacement docs/assets/landing.png and docs/assets/dashboard.png via headless Chrome
+* Updated README image markup, release links, and hosted-demo warning
+* Expanded docs/DEPLOY_RENDER.md with free-tier durability and migration guidance
+* Updated docs/RELEASE.md
+* Ran make check: 80 passed, 1 skipped; ruff and console build passed
+* Committed and pushed c442790; GitHub Actions passed
+* Revoked temporary sandbox keys and removed screenshot scratch files
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:13:10Z] Identify remaining work after release
+
+User Prompt (verbatim, secrets redacted):
+now what remain to do
+
+Agent Response Summary:
+Confirmed the repository is clean, CI is passing, the hosted health check reports 1.1.0 on PostgreSQL, and there are no open issues or TODO/FIXME markers. Identified the remaining work as production durability before the Render database expires, release/distribution hygiene, and optional operational hardening; noted the Python SDK and Docker image are not yet published to PyPI or GHCR.
+
+Actions:
+* Checked git status, open issues, and TODO/FIXME markers
+* Rechecked CI, live health, and release metadata
+* Checked PyPI and GHCR package availability
+* Reviewed remaining deployment and release tasks
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:17:57Z] Explain Render migration and release distribution steps
+
+User Prompt (verbatim, secrets redacted):
+how we do that
+
+Agent Response Summary:
+Prepared the operational runbook for migrating off the free Render database and ephemeral filesystem, including database dump/restore, persistent disk attachment, attestation-key preservation, and post-migration verification. Also corrected the documentation to state that evidence storage is filesystem-backed and an object-store backend is not built in, then committed and pushed ae7d4c8 with CI passing.
+
+Actions:
+* Verified evidence storage and configuration behavior
+* Updated README and docs/DEPLOY_RENDER.md durability wording
+* Committed and pushed ae7d4c8
+* Checked GitHub Actions passed
+* Outlined PyPI, GHCR, release, and monitoring steps
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:20:52Z] Compare paid durability costs and free deployment options
+
+User Prompt (verbatim, secrets redacted):
+means it requrie money if then how much also suugets way do it with free
+
+Agent Response Summary:
+Checked current Render, Neon, Supabase, and Oracle free-tier terms. Determined durability is optional: the current Render demo can stay free but remains disposable. Estimated all-Render durable hosting at about $13.25/month, the cheapest paid durable setup at about $7.25/month using Render web plus disk with a free Neon database, and outlined genuinely free durable options using Oracle Always Free or existing hardware with operational caveats.
+
+Actions:
+* Checked Render compute, Postgres, disk, and free-tier limits
+* Checked Neon and Supabase free-plan limits
+* Checked Oracle Always Free scope and caveats
+* Prepared cost breakdown and free migration options
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:27:38Z] Adopt free Render + Neon deployment path
+
+User Prompt (verbatim, secrets redacted):
+go with free pathe Render free + Neon free DB	$0	DB only	Evidence still resets; Neon free has storage/compute limits is it work betttter due i not had credit card
+
+Agent Response Summary:
+Confirmed Render Free and Neon Free both work without a credit card for this profile. Updated the Render Blueprint to accept an external Neon connection string instead of provisioning an expiring Render database, enabled PostgreSQL connection pre-ping for Neon scale-to-zero, and rewrote the deployment guide, README warning, changelog, and environment example around the $0 Render Free plus Neon Free path. Ran make check; 80 tests passed, 1 skipped, lint and web build passed.
+
+Actions:
+* Edited render.yaml to remove Render Postgres and prompt for ERASUREPROOF_DATABASE_URL
+* Edited src/erasureproof/models/db.py to enable pool_pre_ping for PostgreSQL
+* Rewrote docs/DEPLOY_RENDER.md for Neon Free and migration steps
+* Updated README.md, CHANGELOG.md, and .env.example
+* Ran make check successfully
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:33:14Z] Warn about exposed Neon API key
+
+User Prompt (verbatim, secrets redacted):
+thsi api start work on neon "[REDACTED]"
+
+Agent Response Summary:
+Identified the pasted value as a Neon API key rather than a PostgreSQL connection string. Advised revoking it immediately because it was exposed in chat, clarified that ErasureProof needs the Neon direct PostgreSQL connection URL, and provided the safe Render configuration steps. Did not use or store the secret.
+
+Actions:
+* No secret used
+* Provided revocation and safe connection-string setup guidance
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:34:26Z] Guide Neon import from Render Postgres
+
+User Prompt (verbatim, secrets redacted):
+Import Data Assistant Beta ... Current database connection string postgresql:// ... Create a Neon project ... Start import
+
+Agent Response Summary:
+Interpreted the Neon Import Data Assistant screen as the Render-to-Neon migration step. Explained that the source field needs the Render external PostgreSQL URL, not a Neon API key; outlined creating the Neon project, running compatibility checks, importing, switching Render to the Neon direct connection string, verifying readiness, and keeping the old database until validation. Recommended pg_dump/psql as the fallback if the beta import fails.
+
+Actions:
+* Provided Neon import and Render cutover steps
+* Reiterated secret-handling and rollback precautions
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:34:56Z] Choose Neon project name region and services
+
+User Prompt (verbatim, secrets redacted):
+Create project ... Project name ... Region AWS US East 2 (Ohio) ... Services Postgres database Object storage Functions AI gateway Realtime Better Auth ... free plan includes 1 GB storage ...
+
+Agent Response Summary:
+Advised creating one Neon project named erasureproof with only the Postgres database service enabled. Recommended Oregon if available to match Render, otherwise Ohio is acceptable with some cross-region latency. Reminded the user to copy the direct Neon connection string after creation and not to enable unused services or paste the URL into chat.
+
+Actions:
+* Provided Neon project creation choices
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:36:10Z] Verify Neon project and outline import cutover
+
+User Prompt (verbatim, secrets redacted):
+Create project ... Your new project was created ... Project erasureproof ... Region AWS US West 2 (Oregon) ... Plan Free plan ... Postgres Version 18 ... Storage 0 kB
+
+Agent Response Summary:
+Confirmed the Neon project was created correctly in Oregon on the Free plan with no data yet. Outlined copying the direct connection string, importing the Render external database URL through the Neon importer or pg_dump fallback, switching Render's ERASUREPROOF_DATABASE_URL, verifying readiness and data, and retaining the old database until validation. Noted that a clean start without import is also possible because the app creates its schema automatically.
+
+Actions:
+* Provided Neon import and Render cutover steps
+* Flagged direct vs pooled connection strings and rollback precautions
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:36:42Z] Clarify account access for Neon and Render
+
+User Prompt (verbatim, secrets redacted):
+you do you both apis
+
+Agent Response Summary:
+Clarified that repository changes are already done, but Neon and Render account actions cannot be performed without access to those accounts, and credentials should not be pasted into chat. Offered either step-by-step dashboard guidance or local CLI automation if the user authenticates on this machine, followed by live verification of the deployed service.
+
+Actions:
+* Explained account-access limitation and safe automation options
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:38:10Z] Provide Neon and Render CLI install commands
+
+User Prompt (verbatim, secrets redacted):
+giev commnds to isntall them
+
+Agent Response Summary:
+Checked the local environment: Ubuntu 24.04 with Node/npm installed, but no Neon CLI, Render CLI, or PostgreSQL client. Provided official install commands for the Neon CLI, Render CLI, and PostgreSQL client, followed by browser login and verification commands. Reiterated not to paste API keys or connection strings into chat.
+
+Actions:
+* Checked OS and existing CLI availability
+* Provided install, login, and verification commands
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+## [2026-10-29T04:49:31Z] Verify Neon and Render CLI authentication
+
+User Prompt (verbatim, secrets redacted):
+now i done then now revoke taht key by my accounts check now they login working or not like gh
+
+Agent Response Summary:
+Verified both CLIs are authenticated. Neon CLI shows a free-plan account with the erasureproof project in Oregon on Postgres 18 and an empty production branch; Render CLI shows the active workspace, the erasureproof web service, and the free Render Postgres database. No active Neon API keys were listed, so the exposed key does not appear active. The live service is healthy but the Neon database is still empty, so the app has not been switched to Neon yet. Did not print credentials or connection strings.
+
+Actions:
+* Ran neon me, neon projects list, neon branches list, and neon api-keys list
+* Ran render whoami, render workspaces, render services, and render postgres help
+* Checked live /version and /readyz
+* Confirmed Neon branch storage is 0 bytes
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-29T10:31:03+05:30] Migrate hosted database to Neon Free
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Migrated the hosted ErasureProof database from the expiring Render Postgres instance to Neon Free. Added a temporary source IP allowlist, dumped 473,863 bytes, restored into Neon, and verified matching row counts for all public tables. Updated ERASUREPROOF_DATABASE_URL through the Render API, redeployed, and verified /version, /readyz, and active Neon connections. Cleared the temporary allowlist and retained the legacy Render database for rollback with external access disabled. Updated README.md and docs/DEPLOY_RENDER.md to reflect the completed migration.
+
+Actions:
+* render pg update (temporary allowlist added, then cleared)
+* pg_dump and psql restore/row-count verification
+* Render API PUT /services/srv-dbh1bkvf3r2c73as87g0/env-vars/ERASUREPROOF_DATABASE_URL
+* render deploys create --wait
+* curl /version and /readyz
+* neon psql activity check
+* edited README.md and docs/DEPLOY_RENDER.md
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:20:22Z] Recap ErasureProof migration and PyPI readiness
+
+User Prompt (verbatim, secrets redacted):
+What did we do so far?
+
+Agent Response Summary:
+Summarized the completed Neon migration, deletion of the legacy Render database, the GitHub commit and push, and the remaining PyPI work. Confirmed both PyPI names were unclaimed and that no PyPI credentials or publish workflow existed yet. Flagged the version mismatch between the existing v1.1.0 tag and later main commits.
+
+Actions:
+* Reviewed git history, deployment state, PyPI name availability, and release prerequisites
+* Produced a structured recap of completed, active, blocked, and next work
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:20:22Z] Build and validate ErasureProof packages
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Built the core and SDK as version 1.1.0, checked all four distributions with twine, and installed each wheel in a clean virtual environment. Verified the CLI help, version, end-to-end demo, SDK import, and exported SDK symbols. Confirmed the built metadata and package contents were valid before changing release configuration.
+
+Actions:
+* Ran uv build for the core package and sdk/python
+* Ran twine check on both sdist and wheel pairs
+* Created clean virtual environments and smoke-tested the CLI and SDK
+* Inspected wheel and sdist contents
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:20:22Z] Prepare PyPI publishing and package metadata
+
+User Prompt (verbatim, secrets redacted):
+CONTUNUE
+
+Agent Response Summary:
+Prepared the repository for PyPI publication without uploading. Added project URLs and classifiers, PyPI install instructions, a tag-triggered trusted-publishing workflow, package checks in CI, and a local package-check target. Fixed stale Render Postgres release caveats, created the GitHub pypi environment, rebuilt both packages, and passed twine, ruff, 80 tests, typecheck, and the production web build.
+
+Actions:
+* Edited pyproject.toml, sdk/python/pyproject.toml, README.md, sdk/python/README.md, web/src/content/docs/quickstart.md, docs/RELEASE.md, CHANGELOG.md, Makefile, and .github/workflows/ci.yml
+* Added .github/workflows/publish.yml
+* Created the GitHub environment pypi
+* Ran make package-check and make check
+* Ran uv publish --dry-run against PyPI to verify distribution handling
+* Did not commit, push, or upload to PyPI
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:24:41Z] Commit PyPI packaging and verify CI
+
+User Prompt (verbatim, secrets redacted):
+Trusted publishing (Recommended)
+
+Agent Response Summary:
+Committed and pushed the PyPI packaging changes as 7f1f215. GitHub Actions passed both the package job and the full test/web build job, and the live Render deployment still reports version 1.1.0 with healthy readiness. Actual publication now waits only for the PyPI pending publishers to be configured for both projects.
+
+Actions:
+* Committed 10 files as 7f1f215 (Prepare PyPI packaging and trusted publishing)
+* Pushed 7f1f215 to origin/main
+* Watched GitHub Actions run 41062825701 complete successfully
+* Checked live /version and /readyz
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:32:42Z] Clarify PyPI project names
+
+User Prompt (verbatim, secrets redacted):
+which name choose - Project: erasureproof and erasureproof-sdk
+
+Agent Response Summary:
+Confirmed that both names are required because the core application and SDK are separate PyPI distributions. The core package uses `erasureproof` and the SDK under `sdk/python` uses `erasureproof-sdk`, so two pending publishers must be created with the same owner, repository, workflow, and environment settings.
+
+Actions:
+* Confirmed names from pyproject.toml and sdk/python/pyproject.toml
+* No files changed
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:34:01Z] Provide both PyPI pending publisher configurations
+
+User Prompt (verbatim, secrets redacted):
+ok make then give two diifrent detils "Skip to main content
+PyPI
+Search PyPI
+Type '/' to search projects
+Search
+User Imagedsk-dev-ai
+
+Your account
+ Your projects
+ Your organizations
+ Account settings
+ Publishing
+Trusted Publisher Management
+OpenID Connect (OIDC) provides a flexible, credential-free mechanism for delegating publishing authority for a PyPI package to a trusted third party service, like GitHub Actions.
+
+PyPI users and projects can use trusted publishers to automate their release processes, without needing to use API tokens or passwords.
+
+You can read more about trusted publishers and how to use them here.
+
+Manage publishers
+Projects with active publishers
+Project	
+ai-model-router-gateway	Manage
+algorithm-discovery-engine	Manage
+repoarch	Manage
+textrieve	Manage
+Pending publishers
+No pending publishers are currently configured. Publishers for projects that don't exist yet can be added below.
+
+Add a new pending publisher
+You can use this page to register "pending" trusted publishers.
+
+These publishers behave similarly to trusted publishers registered against specific projects, except that they allow users to create the project if it doesn't already exist. Once the project is created, the "pending" publisher becomes an ordinary trusted publisher. You can read more about "pending" and ordinary trusted publishers here.
+
+Configuring a "pending" publisher for a project name does not reserve that name. Until the project is created, any other user may create it, including via their own "pending" publisher.
+
+GitHubGitLabGoogleActiveState
+Read more about GitHub Actions' OpenID Connect support here.
+
+PyPI Project Name (required)
+erasureproof-sdk
+The project that will be created on PyPI when this publisher is used
+
+Owner (required)
+dsk-dev-ai
+The GitHub organization name or GitHub username that owns the repository
+
+Repository name (required)
+erasureproof
+The name of the GitHub repository that contains the publishing workflow
+
+Workflow name (required)
+publish.yml
+The filename of the publishing workflow. This file should exist in the .github/workflows/ directory in the repository configured above.
+
+Environment name (optional)
+pypi
+The name of the GitHub Actions environment that the above workflow uses for publishing. This should be configured under the repository's settings. While not required, a dedicated publishing environment is strongly encouraged, especially if your repository has maintainers with commit access who shouldn't have PyPI publishing access.
+
+
+PyPI
+Developed and maintained by the Python Software Foundation and Python community, for the Python community.
+
+Status: All Systems Operational
+Donate today!
+Help
+PyPI documentation
+Getting help
+Installing packages
+Uploading packages
+Packaging user guide
+About PyPI
+PyPI blog
+Infrastructure dashboard
+Statistics
+Logos & trademarks
+Our sponsors
+Contributing to PyPI
+Bugs and feedback
+Contribute on GitHub
+Translate PyPI
+Sponsor PyPI
+Development credits
+Using PyPI
+Terms of Service
+Report security issue
+Code of conduct
+Privacy Notice
+Acceptable Use Policy
+Switch to desktop mobile version
+
+Anthropic, PBC
+Visionary sponsor
+
+Bloomberg
+Visionary sponsor
+
+Hudson River Trading
+Visionary sponsor
+
+Meta
+Visionary sponsor
+
+NVIDIA
+Visionary sponsor
+
+Microsoft
+Sustainability sponsor
+
+Depot
+Continuous Integration
+
+AWS
+Cloud computing and Security Sponsor
+
+Datadog
+Monitoring
+
+Fastly
+CDN
+
+Google
+Download Analytics
+
+Sentry
+Error logging
+
+StatusPage
+Status page
+"PyPI", "Python Package Index", and the blocks logos are registered trademarks of the Python Software Foundation. © 2026 Python Software Foundation Site map Deployed from beb8696 "
+
+Agent Response Summary:
+Explained that two separate pending publishers are required because the core package and SDK are distinct PyPI projects. Provided the exact form values for both, noting that only the PyPI Project Name changes between the two submissions.
+
+Actions:
+* Confirmed current SDK form values from the user-provided PyPI page
+* No repository files changed
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:36:23Z] Separate PyPI environments for core and SDK
+
+User Prompt (verbatim, secrets redacted):
+Skip to main content
+Error
+A pending trusted publisher matching this configuration has already been registered for a different project name. Please contact PyPI's admins if this wasn't intentional.
+[PyPI Trusted Publisher Management page excerpt; pending publisher for `erasureproof` already exists. The SDK form still used environment `pypi`.]
+
+Agent Response Summary:
+Diagnosed the PyPI error as a conflict caused by two pending publishers using the identical owner, repository, workflow, and environment tuple. Updated the publish workflow so the core uses the `pypi` environment and the SDK uses `pypi-sdk`, created the new GitHub environment, and pushed commit d2f0a74. The existing `erasureproof` pending publisher remains valid; the SDK publisher needs to be resubmitted with the new environment name.
+
+Actions:
+* Edited .github/workflows/publish.yml to use a per-package environment
+* Created the GitHub environment pypi-sdk
+* Committed and pushed d2f0a74
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:42:35Z] Publish both packages to PyPI
+
+User Prompt (verbatim, secrets redacted):
+ending publishers
+
+
+Pending project name	Publisher	Details	
+erasureproof	GitHub	
+Repository: dsk-dev-ai/erasureproof
+Workflow: publish.yml
+Environment name: pypi
+Remove
+erasureproof-sdk	GitHub	
+Repository: dsk-dev-ai/erasureproof
+Workflow: publish.yml
+Environment name: pypi-sdk
+Remove
+
+Agent Response Summary:
+Confirmed both pending publishers were present, then triggered the trusted-publishing workflow manually. Both packages built, passed twine checks, and published successfully as version 1.1.0. Verified the PyPI JSON metadata and installed both released packages from PyPI into clean virtual environments; the core CLI completed the end-to-end demo with COMPLETE status and 13 verification checks, and the SDK imported successfully.
+
+Actions:
+* Triggered publish workflow run 41065031414 on main
+* Watched both build and both publish jobs complete successfully
+* Verified PyPI metadata for erasureproof 1.1.0 and erasureproof-sdk 1.1.0
+* Installed both packages from PyPI in clean virtual environments
+* Ran erasureproof demo --json and imported erasureproof_sdk
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:55:17Z] Release v1.1.1 with docs and PyPI packages
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Decided not to publish npm packages because both root and web package manifests are private and the console is built into the Python deployment image. Bumped every distribution version to 1.1.1, added PyPI badges and install links, documented the npm decision, cut the 1.1.1 changelog, and refreshed the release evidence. Ran package and full test gates, pushed commit 6a85210, verified the hosted API reported 1.1.1 and healthy readiness, tagged v1.1.1, published both packages through trusted publishing, clean-installed them from PyPI, and created the GitHub release.
+
+Actions:
+* Edited version metadata, README, CHANGELOG, release evidence, banner, and landing page
+* Ran make package-check and make check
+* Committed and pushed 6a85210
+* Verified CI run 41066739980 and tag CI run 41066932890
+* Verified hosted /version 1.1.1 and /readyz healthy
+* Tagged and pushed v1.1.1
+* Watched PyPI publish run 41066933210
+* Clean-installed erasureproof 1.1.1 and erasureproof-sdk 1.1.1; demo passed 13/13 checks
+* Created GitHub release v1.1.1
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T13:59:34Z] Full platform brief for personal assistant
+
+User Prompt (verbatim, secrets redacted):
+now fully tell me zero end sumery what we made how it work how it useful to companes and devloper and all world also explain all it process goes how we platform made what fetures it hase which technilogy had and what they do also type of platform we made as cil , web and kunet ,sdk and many morefull detils to give my peronal assintent
+
+Agent Response Summary:
+Inspected the repository's architecture, connector, policy, planner, verifier, evidence, attestation, ledger, API, CLI, SDK, console, deployment, and release files. Prepared a complete end-to-end brief explaining ErasureProof's purpose, surfaces, request lifecycle, feature set, technology stack, deployment models, business/developer/world benefits, and honest limitations. No code changes were made for this explanatory turn.
+
+Actions:
+* Read README, architecture, API, evaluation, deployment, and release documentation
+* Inspected backend modules, API routes, CLI, SDK, console, policies, and Kubernetes manifests
+* Appended this conversation turn to the shared log
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-30T14:01:51Z] SESSION START
+
+tool=opencode
+model=opencode/big-pickle
+Repo Root: /home/dsk/Projects/Orchestrate
+Branch: main
+Worktree: main
+Parent Agent: none
+Language: py
+Time Remaining: not configured
+
+## [2026-10-30T14:01:51Z] Awaiting direction after product brief
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Reviewed the current state: the v1.1.1 release and the end-to-end product brief are complete, with no explicit pending implementation task. Since the next objective is ambiguous, preparing a short clarification question with concrete options rather than making unsolicited changes.
+
+Actions:
+* Checked timestamp and git branches
+* Appended session-start and per-turn entries to the shared log
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T00:53:01Z] Audit fixes and regression tests for ErasureProof
+
+User Prompt (verbatim, secrets redacted):
+continue
+
+Agent Response Summary:
+Completed and verified a security/correctness audit of the ErasureProof v1.1.1 codebase in /home/dsk/Projects/erasureproof. Fixed completion-status trust bugs, S3 local path escapes, evidence/attestation path traversal, ledger multi-process races, evidence provenance collisions across requests/tenants, exposure evidence tenant scoping, unsafe inline evidence rendering, and backup decompression limits. Added regression coverage for each change. Full checks now pass: 88 tests passed, 1 skipped; Ruff clean; web typecheck and production build succeed.
+
+Actions:
+* Edited src/erasureproof/orchestrator/runner.py to force INCOMPLETE on discovery errors, failed verification, and post-remediation new resources.
+* Hardened src/erasureproof/connectors/s3.py local path containment and symlink handling.
+* Added evidence ID/digest/path validation and metadata-scoped IDs in src/erasureproof/evidence/store.py.
+* Added cross-process file locking to src/erasureproof/evidence/ledger.py.
+* Added request/tenant-scoped evidence metadata and exposure collector/service tenant propagation.
+* Updated src/erasureproof/api/routes/system.py to authorize exposure evidence by tenant and serve evidence as sandboxed attachments.
+* Validated attestation request IDs in src/erasureproof/core/attestation.py.
+* Bounded backup manifest/member decompression in src/erasureproof/backup.py.
+* Added tests in tests/test_runner.py, tests/test_connectors.py, tests/test_evidence.py; updated tests/test_api.py and tests/test_backup.py.
+* Ran .venv/bin/python -m pytest, .venv/bin/python -m ruff check ., npm run typecheck, and npm run build.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:28:34Z] Commit audit fixes
+
+User Prompt (verbatim, secrets redacted):
+do that if all good
+
+Agent Response Summary:
+Verified the working tree was clean of whitespace errors and committed the audited changes in /home/dsk/Projects/erasureproof as f87997d. The working tree is clean after the commit; no push or release was performed.
+
+Actions:
+* Ran git status, git diff --check, and git log.
+* Staged 15 changed/new files and committed with message "Harden audit status and evidence isolation".
+* Verified the commit summary and clean status.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:33:52Z] Push audit fixes and serialize mutations
+
+User Prompt (verbatim, secrets redacted):
+yes push and do next
+
+Agent Response Summary:
+Pushed commit f87997d to origin/main and verified GitHub CI passed. Continued the audit by serializing control-plane flow/restore mutations across processes and making API key creation/rotation atomic with row locking and a shared mutation lock. Added a cross-process control-plane regression test. Local checks pass with 89 tests passed, 1 skipped and Ruff clean; commit 8c9cdb4 was pushed and its CI run passed.
+
+Actions:
+* Ran git push origin main for f87997d.
+* Ran gh run watch for CI run 41155577820; both package and test jobs passed.
+* Edited src/erasureproof/connectors/control.py to add cross-process file locking around disable_flow and block_restore.
+* Refactored src/erasureproof/api/routes/api_keys.py so rotation issues the replacement and revokes the prior key in one locked transaction.
+* Added a multiprocessing regression test to tests/test_connectors.py.
+* Ran pytest and Ruff; committed 8c9cdb4 and pushed.
+* Ran gh run watch for CI run 41155884667; both jobs passed.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:41:33Z] Publish ErasureProof v1.1.2
+
+User Prompt (verbatim, secrets redacted):
+publish it
+
+Agent Response Summary:
+Published ErasureProof v1.1.2 across PyPI, GitHub, and the hosted deployment. Bumped core, SDK, console, and API versions; updated changelog, README, release docs, landing footer, and banner. Local make check/package-check passed, CI passed, the tag-triggered PyPI workflow published both packages, clean installs verified, and the hosted API now serves 1.1.2 with all readiness checks ok.
+
+Actions:
+* Edited pyproject.toml, sdk/python/pyproject.toml, package.json, web/package.json, web/package-lock.json, src/erasureproof/__init__.py, and sdk/python/erasureproof_sdk/__init__.py to 1.1.2.
+* Updated CHANGELOG.md, README.md, docs/RELEASE.md, docs/assets/banner.svg, and web/src/pages/landing.tsx.
+* Ran make check: 89 passed, 1 skipped; Ruff clean; console typecheck/build passed.
+* Ran make package-check: both 1.1.2 wheels and sdists passed twine checks.
+* Committed dc3969b, pushed main, waited for CI run 41156332464 to pass, then tagged v1.1.2 and pushed the tag.
+* Watched publish run 41156397879; both erasureproof and erasureproof-sdk published successfully.
+* Created GitHub release https://github.com/dsk-dev-ai/erasureproof/releases/tag/v1.1.2.
+* Verified PyPI JSON, clean core install demo (COMPLETE, 13/13 checks), clean SDK import (1.1.2), and hosted /version plus /readyz (1.1.2, all ok).
+* Committed ceef900 with release verification and pushed main.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:43:47Z] Refresh stale README release badges
+
+User Prompt (verbatim, secrets redacted):
+ErasureProof
+Deletion is a promise. Prove it.
+Find every copy of a person's data, remediate in a safe order, and issue a signed, tamper-evident attestation.
+
+Live API status Latest release PyPI PyPI SDK CI Apache-2.0 license Sponsor ErasureProof  in readme this check here shows 1.1.1ErasureProof
+Deletion is a promise. Prove it.
+Find every copy of a person's data, remediate in a safe order, and issue a signed, tamper-evident attestation.
+
+Live API status Latest release PyPI PyPI SDK CI Apache-2.0 license Sponsor ErasureProof
+
+Live console · API documentation · Release notes · Python SDK · API reference · Deployment guide
+
+Agent Response Summary:
+Checked the live GitHub release, PyPI, shields.io badges, and raw banner; all already report v1.1.2, so the displayed 1.1.1 was stale cache. Added limited badge cache lifetimes and a banner cache-buster, then pushed the README update.
+
+Actions:
+* Queried shields.io for GitHub release and both PyPI badges; all returned V1.1.2.
+* Verified gh release list shows v1.1.2 as Latest and raw banner.svg contains v1.1.2.
+* Edited README.md to add cacheSeconds=300 on version badges and ?v=1.1.2 on the banner image.
+* Committed 4cba4bc and pushed to origin/main; verified the raw README update.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:45:04Z] Match CI badge style
+
+User Prompt (verbatim, secrets redacted):
+in thsi ci block size is diifrent than other Deletion is a promise. Prove it.
+Find every copy of a person's data, remediate in a safe order, and issue a signed, tamper-evident attestation.
+
+Live API status Latest release PyPI PyPI SDK CI Apache-2.0 license Sponsor ErasureProof
+
+Agent Response Summary:
+Updated the CI badge URL to use the same for-the-badge style and teal color as the release, PyPI, and license badges. Committed and pushed the README change.
+
+Actions:
+* Edited README.md CI badge query parameters.
+* Committed 5ecf457 and pushed to origin/main.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:47:34Z] Fix CI badge status and style
+
+User Prompt (verbatim, secrets redacted):
+now it showing failling but its size not same as the release or other blocks
+
+Agent Response Summary:
+The GitHub workflow badge endpoint ignores shields style parameters and was serving a stale failing result. Replaced it with the shields workflow-status endpoint, which supports for-the-badge sizing and cache control. The new badge resolves to BUILD: PASSING and CI run 41156959814 passed.
+
+Actions:
+* Checked gh run history; the latest main CI run 41156959814 succeeded.
+* Queried shields workflow-status endpoint with cacheSeconds=1; returned BUILD: PASSING.
+* Edited README.md to use the shields CI badge with for-the-badge style, teal color, and cacheSeconds=300.
+* Committed 99e7e89 and pushed to origin/main.
+* Watched CI run 41156959814; test and package jobs passed.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:48:29Z] Explain ErasureProof capability and fit
+
+User Prompt (verbatim, secrets redacted):
+now ok also tell we what level we thing made what it has it power where it usaable in berifly exlpain me
+
+Agent Response Summary:
+Explained ErasureProof as a deletion-audit and remediation control plane: what level it reaches, its main capabilities, where it is strongest, and its practical limits. Positioned it as a production-grade reference implementation rather than a certified enterprise data platform.
+
+Actions:
+* No file changes; provided a concise product and maturity explanation.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:49:19Z] Final release and badge verification
+
+User Prompt (verbatim, secrets redacted):
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+Agent Response Summary:
+Ran a final verification sweep instead of starting new work. The repository is clean, latest main CI passed, the hosted API reports 1.1.2 with all readiness checks ok, and live CI/release badges show PASSING and V1.1.2. No required next steps remain.
+
+Actions:
+* Ran git status and git log in /home/dsk/Projects/erasureproof.
+* Checked latest main CI run 41156959814 with gh.
+* Queried hosted /version and /readyz.
+* Queried shields.io CI and release badges.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T01:50:24Z] Estimate optional hardening work
+
+User Prompt (verbatim, secrets redacted):
+how much time require to it and what we get by thsi "Optional future work: KMS/HSM-backed signing, persistent evidence storage, more connectors, and multi-instance deployment hardening. Want me to start any of those? "
+
+Agent Response Summary:
+Provided effort ranges for each optional workstream, distinguishing MVP from production hardening, and explained the business/compliance benefit of each. Recommended persistent storage first, then multi-instance hardening, KMS/HSM signing, and connectors last.
+
+Actions:
+* No file changes; provided estimates and prioritization.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T15:04:42Z] Draft LinkedIn launch post
+
+User Prompt (verbatim, secrets redacted):
+before above now what we build that make linkdene post
+
+Agent Response Summary:
+Drafted a LinkedIn-ready launch post for ErasureProof v1.1.2 covering the deletion-proof problem, what the product does, and links to the GitHub release and live demo. Kept claims tied to shipped capabilities and avoided overstated compliance claims.
+
+Actions:
+* No file changes; provided LinkedIn post copy.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none
+
+## [2026-10-31T15:10:07Z] Explain API access token
+
+User Prompt (verbatim, secrets redacted):
+API access
+This deployment requires a bearer token or API key for control-plane endpoints.
+
+
+The token is stored only in this browser and sent as anAuthorization: Bearerheader. Use a short-lived token and clear it on shared devices.
+
+Bearer token or API key
+Paste token
+
+Agent Response Summary:
+Explained that the console needs the one-time api_key from a sandbox onboarding response or an existing API key, not the tenant ID or key prefix. Provided the sandbox curl command and direct Bearer header usage, plus token handling precautions.
+
+Actions:
+* Inspected onboarding route response fields to confirm api_key is the credential.
+* No file changes.
+
+Context:
+tool=opencode
+model=opencode/big-pickle
+branch=main
+repo_root=/home/dsk/Projects/Orchestrate
+worktree=main
+parent_agent=none

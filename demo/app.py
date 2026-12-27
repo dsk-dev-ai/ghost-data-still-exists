@@ -62,7 +62,9 @@ async def healthz():
 
 def _client_ip(request: Request) -> str:
     forwarded = request.headers.get("x-forwarded-for", "")
-    return (forwarded.split(",")[0].strip() if forwarded else request.client.host) or "unknown"
+    return (
+        forwarded.split(",")[0].strip() if forwarded else request.client.host
+    ) or "unknown"
 
 
 def _rate_limited(ip: str) -> bool:
@@ -84,7 +86,8 @@ async def index(request: Request, q: str = "", status: str = ""):
     needle = q.strip().lower()
     if needle:
         rows = [
-            r for r in rows
+            r
+            for r in rows
             if needle in r["case_id"].lower()
             or needle in str(reqs.get(r["case_id"], {}).get("email", "")).lower()
         ]
@@ -112,7 +115,10 @@ async def case_detail(request: Request, case_id: str):
         raise HTTPException(404, "Case not found")
     reqs = {r["case_id"]: r for r in load_requests()}
     req = reqs.get(case_id)
-    return templates.TemplateResponse("case.html", {"request": request, "row": row, "req": req, "has_key": bool(GEMINI_API_KEY)})
+    return templates.TemplateResponse(
+        "case.html",
+        {"request": request, "row": row, "req": req, "has_key": bool(GEMINI_API_KEY)},
+    )
 
 
 @app.post("/api/explain/{case_id}")
@@ -135,7 +141,7 @@ async def explain_case(case_id: str, request: Request):
 
 Case: {case_id}
 Request: {json.dumps(req) if req else None}
-Result: status={row['deletion_status']}, steps={json.dumps(row['_steps'], indent=2)}
+Result: status={row["deletion_status"]}, steps={json.dumps(row["_steps"], indent=2)}
 
 Explain: why this status, key findings, risks, remediation plan, verification. Be concise and accurate.
 """
@@ -148,7 +154,10 @@ Explain: why this status, key findings, risks, remediation plan, verification. B
                     params={"key": GEMINI_API_KEY},
                     json={
                         "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1200},
+                        "generationConfig": {
+                            "temperature": 0.2,
+                            "maxOutputTokens": 1200,
+                        },
                     },
                 )
             except httpx.HTTPError:
@@ -177,4 +186,7 @@ Explain: why this status, key findings, risks, remediation plan, verification. B
 @app.get("/api/stats")
 async def stats():
     rows = load_output()
-    return {"total": len(rows), "counts": dict(Counter(r["deletion_status"] for r in rows))}
+    return {
+        "total": len(rows),
+        "counts": dict(Counter(r["deletion_status"] for r in rows)),
+    }
